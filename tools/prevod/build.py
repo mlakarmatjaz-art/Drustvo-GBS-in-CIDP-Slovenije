@@ -116,6 +116,15 @@ def build(f, noindex=True):
     for dt in soup.find_all('dt'):
         if dt.get_text(strip=True) in ('Address', 'Naslov'):
             dt.parent.decompose()
+    # payment details must keep the account holder's legal name and the Slovene purpose text
+    for dt in soup.find_all('dt'):
+        lab = dt.get_text(strip=True)
+        dd = dt.find_next_sibling('dd')
+        if not dd: continue
+        if lab == 'Recipient':
+            dd.string = 'Društvo GBS in CIDP Slovenije' if dt.find_parent('dl', class_='donate-list') else 'Društvo GBS in CIDP'
+        if lab in ('Payment purpose', 'Purpose'):
+            dd.string = 'Donacija (donation)'
     # add BIC after IBAN in payment list on support page
     for dt in soup.find_all('dt'):
         if dt.get_text(strip=True) == 'IBAN' and dt.find_parent('dl', class_='donate-list'):

@@ -1,5 +1,5 @@
 import re, json, os, sys
-from bs4 import BeautifulSoup, NavigableString, Comment
+from bs4 import BeautifulSoup, NavigableString, Comment, Doctype
 sys.path.insert(0, os.path.dirname(__file__))
 from tr import T, S
 
@@ -57,7 +57,7 @@ def build(f, noindex=True):
     soup.html['lang'] = 'en'
     # text nodes
     for node in list(soup.find_all(string=True)):
-        if isinstance(node, Comment):
+        if isinstance(node, (Comment, Doctype)):
             continue
         if node.find_parent(['script', 'style', 'svg', 'noscript']):
             continue
